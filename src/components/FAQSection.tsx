@@ -23,7 +23,6 @@ const faqs = [
 ];
 
 export default function FAQSection() {
-  const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   return (
@@ -43,16 +42,17 @@ export default function FAQSection() {
           <div
             key={index}
             className="border-b border-border last:border-none py-4 cursor-pointer group"
-            onMouseEnter={() => setHoverIndex(index)}
-            onMouseLeave={() => setHoverIndex(null)}
             onClick={() => setActiveIndex(activeIndex === index ? null : index)}
           >
-            <div className="flex justify-between items-center transition-all duration-300 group-hover:translate-x-2">
+            <div className={cn(
+              "flex justify-between items-center transition-all duration-500",
+              activeIndex === index ? "translate-x-4 text-gold" : "group-hover:translate-x-2"
+            )}>
               <div className="flex items-center gap-4">
                 <button 
                   className={cn(
                     "px-3 py-1 rounded-full text-[10px] font-bold transition-all duration-300",
-                    activeIndex === index ? "bg-gold text-black" : "bg-zinc-800 text-gold border border-gold/30"
+                    activeIndex === index ? "bg-gold text-black scale-110" : "bg-zinc-800 text-gold border border-gold/30"
                   )}
                 >
                   FA
@@ -67,8 +67,8 @@ export default function FAQSection() {
               <Plus 
                 size={16} 
                 className={cn(
-                  "transition-transform duration-300 text-muted group-hover:text-gold",
-                  activeIndex === index ? "rotate-45 text-gold" : ""
+                  "transition-all duration-500 text-muted group-hover:text-gold",
+                  activeIndex === index ? "rotate-45 text-gold scale-125" : ""
                 )} 
               />
             </div>
@@ -76,17 +76,28 @@ export default function FAQSection() {
             <motion.div
               initial={false}
               animate={{ 
-                height: (hoverIndex === index || activeIndex === index) ? 'auto' : 0,
-                opacity: (hoverIndex === index || activeIndex === index) ? 1 : 0,
-                marginTop: (hoverIndex === index || activeIndex === index) ? 8 : 0
+                height: activeIndex === index ? 'auto' : 0,
+                opacity: activeIndex === index ? 1 : 0,
+                marginTop: activeIndex === index ? 12 : 0
               }}
+              transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
               className="overflow-hidden text-[13px] text-muted leading-relaxed"
             >
-              <div className="pl-14 pr-4 pb-2">
-                <p className="mb-4">{faq.answer}</p>
-                <button className="px-4 py-2 bg-gold text-black text-[11px] font-bold rounded-lg hover:bg-white transition-colors flex items-center gap-2">
+              <div className="pl-14 pr-4 pb-4">
+                <motion.p 
+                  initial={{ y: 10, opacity: 0 }}
+                  animate={{ y: activeIndex === index ? 0 : 10, opacity: activeIndex === index ? 1 : 0 }}
+                  className="mb-4"
+                >
+                  {faq.answer}
+                </motion.p>
+                <motion.button 
+                  initial={{ x: -10, opacity: 0 }}
+                  animate={{ x: activeIndex === index ? 0 : -10, opacity: activeIndex === index ? 1 : 0 }}
+                  className="px-4 py-2 bg-gold text-black text-[11px] font-bold rounded-lg hover:bg-white transition-colors flex items-center gap-2"
+                >
                   GO <span className="text-[14px]">→</span>
-                </button>
+                </motion.button>
               </div>
             </motion.div>
           </div>
