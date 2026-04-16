@@ -24,15 +24,21 @@ export default function App() {
             <Marquee />
           </div>
 
-          {/* Row 3 & 4: Grid and FAQ */}
-          <div className="md:col-span-1 space-y-4">
-            <GridSection isGrade />
-            <GridSection isAbout />
-            <GridSection isService />
-            <GridSection isProcess />
-            <GridSection isContact />
+          {/* Row 3: Grid Sections */}
+          <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-4">
+              <GridSection isGrade />
+              <GridSection isAbout />
+              <GridSection isService />
+            </div>
+            <div className="space-y-4">
+              <GridSection isProcess />
+              <GridSection isContact />
+            </div>
           </div>
-          <div className="md:col-span-1 md:row-span-2">
+
+          {/* Row 4: FAQ Section (Move it to B/Bottom) */}
+          <div className="md:col-span-2">
             <FAQSection />
           </div>
         </div>
