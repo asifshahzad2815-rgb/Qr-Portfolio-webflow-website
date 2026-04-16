@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-bg: #000000;
+  --color-ink: #FFFFFF;
+  --color-accent: #4353FF;
+  --color-gold: #D4AF37;
+  --color-muted: #A1A1AA;
+  --color-border: #27272A;
+  --color-card: #09090B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply antialiased bg-bg text-ink;
+    font-family: var(--font-sans);
+  }
+}
